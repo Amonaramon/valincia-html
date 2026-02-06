@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Peminjaman Barang - SMAN 1 Tarakan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 3px solid #f0f0f0;
+        }
+
+        .school-name {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+        }
+
+        .system-title {
+            color: #3498db;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-container {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .data-container {
+            flex: 2;
+            min-width: 300px;
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .nama-label {
+            color: #3498db;
+        }
+
+        .kelas-label {
+            color: #f1c40f;
+        }
+
+        .peminjaman-label {
+            color: #e74c3c;
+        }
+
+        .pengembalian-label {
+            color: #2ecc71;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background-color: #95a5a6;
+            margin-left: 10px;
+        }
+
+        .btn-reset:hover {
+            background-color: #7f8c8d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        thead {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        th, td {
+            padding: 14px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        tbody tr:hover {
+            background-color: #f2f2f2;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background-color: #ffeaa7;
+            color: #d35400;
+        }
+
+        .status-returned {
+            background-color: #a8e6cf;
+            color: #27ae60;
+        }
+
+        .status-late {
+            background-color: #ffcccc;
+            color: #c0392b;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            border-top: 1px solid #eee;
+        }
+
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .class-option {
+            padding: 8px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .class-option:hover {
+            background-color: #e0e0e0;
+        }
+
+        .class-option.selected {
+            background-color: #3498db;
+            color: white;
+            border-color: #2980b9;
+        }
+
+        .class-option.tingkat-10 {
+            background-color: #e8f4fc;
+        }
+
+        .class-option.tingkat-11 {
+            background-color: #fef9e7;
+        }
+
+        .class-option.tingkat-12 {
+            background-color: #e8f8f0;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 150px;
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .total-peminjaman {
+            color: #3498db;
+        }
+
+        .peminjaman-aktif {
+            color: #f1c40f;
+        }
+
+        .terlambat {
+            color: #e74c3c;
+        }
+
+        .sudah-kembali {
+            color: #2ecc71;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+                font-size: 0.9rem;
+            }
+            
+            .system-title {
+                font-size: 1.8rem;
+            }
+            
+            .class-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .stat-box {
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .class-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="school-name">SMAN 1 TARAKAN</h1>
+        <h1 class="system-title">Sistem Peminjaman Barang Sekolah</h1>
+        <p>Formulir digital untuk peminjaman barang inventaris sekolah</p>
+    </header>
+
+    <div class="instructions">
+        <h3><i class="fas fa-info-circle"></i> Petunjuk Penggunaan</h3>
+        <ul>
+            <li>Isi semua kolom pada form di sebelah kiri</li>
+            <li>Pilih kelas dari pilihan yang tersedia (Kelas 10 A-L, 11 A-L, 12 A-K)</li>
+            <li>Setelah mengisi, klik tombol "Tambah Peminjaman" untuk menambahkan data</li>
+            <li>Data peminjaman akan muncul pada tabel di sebelah kanan</li>
+            <li>Untuk menghapus data, klik tombol "Hapus" pada baris data yang ingin dihapus</li>
+        </ul>
+    </div>
+
+    <div class="stats-container" id="statsContainer">
+        <!-- Statistik akan diisi dengan JavaScript -->
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <h2><i class="fas fa-edit"></i> Form Peminjaman Barang</h2>
+            <form id="borrowForm">
+                <div class="form-group">
+                    <label for="nama" class="nama-label"><i class="fas fa-user"></i> Nama Peminjam</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kelas" class="kelas-label"><i class="fas fa-users"></i> Kelas</label>
+                    <div class="class-grid" id="classGrid">
+                        <!-- Kelas akan diisi dengan JavaScript -->
+                    </div>
+                    <input type="hidden" id="kelas" required>
+                    <div id="selectedClass" style="margin-top: 10px; padding: 8px; background-color: #f8f9fa; border-radius: 5px; display: none;">
+                        <strong>Kelas terpilih:</strong> <span id="selectedClassText"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="barang" class="nama-label"><i class="fas fa-box"></i> Barang yang Dipinjam</label>
+                    <select id="barang" required>
+                        <option value="">Pilih Barang</option>
+                        <option value="Proyektor">Proyektor</option>
+                        <option value="Laptop">Laptop</option>
+                        <option value="Speaker dan Mic">Speaker dan Mic</option>
+                        <option value="Papan Tulis Elektronik">Papan Tulis Elektronik</option>
+                        <option value="Kamera">Kamera</option>
+                        <option value="Alat Lab IPA">Alat Lab IPA</option>
+                        <option value="Alat Olahraga">Alat Olahraga</option>
+                        <option value="Buku Perpustakaan">Buku Perpustakaan</option>
+                        <option value="Microscope">Mikroskop</option>
+                        <option value="LCD Monitor">Monitor LCD</option>
+                        <option value="Printer">Printer</option>
+                        <option value="Alat Musik">Alat Musik</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="waktuPeminjaman" class="peminjaman-label"><i class="fas fa-calendar-plus"></i> Waktu Peminjaman</label>
+                    <input type="datetime-local" id="waktuPeminjaman" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="waktuPengembalian" class="pengembalian-label"><i class="fas fa-calendar-check"></i> Waktu Pengembalian</label>
+                    <input type="datetime-local" id="waktuPengembalian" required>
+                </div>
+
+                <button type="submit" class="btn"><i class="fas fa-plus-circle"></i> Tambah Peminjaman</button>
+                <button type="reset" class="btn btn-reset" id="resetBtn"><i class="fas fa-redo"></i> Reset Form</button>
+            </form>
+        </div>
+
+        <div class="data-container">
+            <h2><i class="fas fa-list"></i> Daftar Peminjaman Barang</h2>
+            <div id="dataTable">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Kelas</th>
+                            <th>Barang</th>
+                            <th>Waktu Peminjaman</th>
+                            <th>Waktu Pengembalian</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data akan diisi melalui JavaScript -->
+                    </tbody>
+                </table>
+                <div id="emptyMessage" class="empty-message">
+                    <p><i class="fas fa-inbox"></i> Belum ada data peminjaman. Silakan tambah data melalui form.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Sistem Peminjaman Barang SMAN 1 Tarakan &copy; <span id="currentYear"></span></p>
+        <p>Digunakan untuk keperluan administrasi peminjaman barang inventaris sekolah</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mengatur tahun di footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Mengatur nilai default untuk datetime-local inputs
+            const now = new Date();
+            const peminjamanDefault = new Date(now.getTime() - (60 * 60 * 1000)); // 1 jam yang lalu
+            const pengembalianDefault = new Date(now.getTime() + (24 * 60 * 60 * 1000)); // Besok
+            
+            document.getElementById('waktuPeminjaman').value = formatDateTimeLocal(peminjamanDefault);
+            document.getElementById('waktuPengembalian').value = formatDateTimeLocal(pengembalianDefault);
+            
+            // Membuat pilihan kelas
+            createClassOptions();
+            
+            // Memuat data dari localStorage jika ada
+            loadDataFromLocalStorage();
+            
+            // Update statistik
+            updateStats();
+            
+            // Menangani submit form
+            document.getElementById('borrowForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addBorrowItem();
+            });
+            
+            // Reset form handler
+            document.getElementById('resetBtn').addEventListener('click', function() {
+                resetClassSelection();
+            });
+        });
+
+        // Fungsi untuk membuat pilihan kelas
+        function createClassOptions() {
+            const classGrid = document.getElementById('classGrid');
+            const kelas = [];
+            
+            // Kelas 10 A-L
+            for (let i = 1; i <= 12; i++) {
+                const kelasHuruf = String.fromCharCode(64 + i); // A-L
+                kelas.push(`10 ${kelasHuruf}`);
+            }
+            
+            // Kelas 11 A-L
+            for (let i = 1; i <= 12; i++) {
+                const kelasHuruf = String.fromCharCode(64 + i); // A-L
+                kelas.push(`11 ${kelasHuruf}`);
+            }
+            
+            // Kelas 12 A-K
+            for (let i = 1; i <= 11; i++) {
+                const kelasHuruf = String.fromCharCode(64 + i); // A-K
+                kelas.push(`12 ${kelasHuruf}`);
+            }
+            
+            // Membuat elemen untuk setiap kelas
+            kelas.forEach(kelasItem => {
+                const div = document.createElement('div');
+                div.className = `class-option tingkat-${kelasItem.split(' ')[0]}`;
+                div.textContent = kelasItem;
+                div.addEventListener('click', function() {
+                    // Hapus seleksi sebelumnya
+                    document.querySelectorAll('.class-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Tandai yang dipilih
+                    this.classList.add('selected');
+                    
+                    // Set nilai input tersembunyi
+                    document.getElementById('kelas').value = kelasItem;
+                    
+                    // Tampilkan kelas yang dipilih
+                    document.getElementById('selectedClassText').textContent = kelasItem;
+                    document.getElementById('selectedClass').style.display = 'block';
+                });
+                
+                classGrid.appendChild(div);
+            });
+        }
+
+        // Fungsi untuk reset seleksi kelas
+        function resetClassSelection() {
+            document.querySelectorAll('.class-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.getElementById('kelas').value = '';
+            document.getElementById('selectedClass').style.display = 'none';
+            
+            // Reset nilai default datetime
+            const now = new Date();
+            const pengembalianDefault = new Date(now.getTime() + (24 * 60 * 60 * 1000));
+            document.getElementById('waktuPengembalian').value = formatDateTimeLocal(pengembalianDefault);
+        }
+
+        // Fungsi untuk format tanggal ke format datetime-local
+        function formatDateTimeLocal(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            
+            return `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
+
+        // Fungsi untuk menambahkan data peminjaman
+        function addBorrowItem() {
+            // Mengambil nilai dari form
+            const nama = document.getElementById('nama').value;
+            const kelas = document.getElementById('kelas').value;
+            const barang = document.getElementById('barang').value;
+            const waktuPeminjaman = document.getElementById('waktuPeminjaman').value;
+            const waktuPengembalian = document.getElementById('waktuPengembalian').value;
+            
+            // Validasi kelas
+            if (!kelas) {
+                alert('Silakan pilih kelas!');
+                return;
+            }
+            
+            // Validasi: waktu pengembalian harus setelah waktu peminjaman
+            if (new Date(waktuPengembalian) <= new Date(waktuPeminjaman)) {
+                alert('Waktu pengembalian harus setelah waktu peminjaman!');
+                return;
+            }
+            
+            // Membuat objek data
+            const borrowItem = {
+                id: Date.now(), // ID unik berdasarkan timestamp
+                nama: nama,
+                kelas: kelas,
+                barang: barang,
+                waktuPeminjaman: waktuPeminjaman,
+                waktuPengembalian: waktuPengembalian,
+                status: getStatus(waktuPengembalian),
+                createdAt: new Date().toISOString()
+            };
+            
+            // Menyimpan ke localStorage
+            saveToLocalStorage(borrowItem);
+            
+            // Menambahkan ke tabel
+            addItemToTable(borrowItem);
+            
+            // Reset form
+            document.getElementById('borrowForm').reset();
+            resetClassSelection();
+            
+            // Update statistik
+            updateStats();
+            
+            // Tampilkan notifikasi sukses
+            alert('Data peminjaman berhasil ditambahkan!');
+        }
+
+        // Fungsi untuk menentukan status berdasarkan waktu pengembalian
+        function getStatus(waktuPengembalian) {
+            const now = new Date();
+            const pengembalianDate = new Date(waktuPengembalian);
+            
+            if (now > pengembalianDate) {
+                return "terlambat";
+            } else {
+                return "aktif";
+            }
+        }
+
+        // Fungsi untuk menambahkan item ke tabel
+        function addItemToTable(item) {
+            // Sembunyikan pesan kosong jika ada
+            document.getElementById('emptyMessage').style.display = 'none';
+            
+            // Dapatkan tabel body
+            const tableBody = document.getElementById('tableBody');
+            
+            // Format tanggal untuk tampilan
+            const peminjamanFormatted = formatDateForDisplay(item.waktuPeminjaman);
+            const pengembalianFormatted = formatDateForDisplay(item.waktuPengembalian);
+            
+            // Buat baris baru
+            const newRow = document.createElement('tr');
+            newRow.setAttribute('data-id', item.id);
+            
+            // Tentukan class status
+            let statusClass, statusText;
+            if (item.status === 'aktif') {
+                statusClass = 'status-active';
+                statusText = 'Aktif';
+            } else {
+                statusClass = 'status-late';
+                statusText = 'Terlambat';
+            }
+            
+            newRow.innerHTML = `
+                <td>${tableBody.children.length + 1}</td>
+                <td>${item.nama}</td>
+                <td>${item.kelas}</td>
+                <td>${item.barang}</td>
+                <td>${peminjamanFormatted}</td>
+                <td>${pengembalianFormatted}</td>
+                <td><span class="status ${statusClass}">${statusText}</span></td>
+                <td><button class="delete-btn" onclick="deleteItem(${item.id})"><i class="fas fa-trash"></i> Hapus</button></td>
+            `;
+            
+            // Tambahkan baris ke tabel
+            tableBody.appendChild(newRow);
+            
+            // Update nomor urut semua baris
+            updateRowNumbers();
+        }
+
+        // Fungsi untuk format tanggal untuk ditampilkan
+        function formatDateForDisplay(dateTimeString) {
+            const date = new Date(dateTimeString);
+            return date.toLocaleDateString('id-ID', {
+                weekday: 'short',
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Fungsi untuk menghapus item
+        function deleteItem(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data peminjaman ini?')) {
+                // Hapus dari localStorage
+                removeFromLocalStorage(id);
+                
+                // Hapus dari tabel
+                const row = document.querySelector(`tr[data-id="${id}"]`);
+                if (row) {
+                    row.remove();
+                    
+                    // Update nomor urut
+                    updateRowNumbers();
+                    
+                    // Update statistik
+                    updateStats();
+                    
+                    // Tampilkan pesan kosong jika tidak ada data
+                    if (document.getElementById('tableBody').children.length === 0) {
+                        document.getElementById('emptyMessage').style.display = 'block';
+                    }
+                }
+            }
+        }
+
+        // Fungsi untuk update nomor urut baris
+        function updateRowNumbers() {
+            const rows = document.querySelectorAll('#tableBody tr');
+            rows.forEach((row, index) => {
+                row.cells[0].textContent = index + 1;
+            });
+        }
+
+        // Fungsi untuk update statistik
+        function updateStats() {
+            const borrowItems = JSON.parse(localStorage.getItem('borrowItems')) || [];
+            
+            const totalPeminjaman = borrowItems.length;
+            const peminjamanAktif = borrowItems.filter(item => item.status === 'aktif').length;
+            const terlambat = borrowItems.filter(item => item.status === 'terlambat').length;
+            const sudahKembali = 0; // Fitur pengembalian bisa ditambahkan nanti
+            
+            const statsContainer = document.getElementById('statsContainer');
+            statsContainer.innerHTML = `
+                <div class="stat-box">
+                    <div class="stat-label">Total Peminjaman</div>
+                    <div class="stat-value total-peminjaman">${totalPeminjaman}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Peminjaman Aktif</div>
+                    <div class="stat-value peminjaman-aktif">${peminjamanAktif}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Terlambat</div>
+                    <div class="stat-value terlambat">${terlambat}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Sudah Dikembalikan</div>
+                    <div class="stat-value sudah-kembali">${sudahKembali}</div>
+                </div>
+            `;
+        }
+
+        // Fungsi untuk menyimpan data ke localStorage
+        function saveToLocalStorage(item) {
+            let borrowItems = JSON.parse(localStorage.getItem('borrowItems')) || [];
+            borrowItems.push(item);
+            localStorage.setItem('borrowItems', JSON.stringify(borrowItems));
+        }
+
+        // Fungsi untuk memuat data dari localStorage
+        function loadDataFromLocalStorage() {
+            const borrowItems = JSON.parse(localStorage.getItem('borrowItems')) || [];
+            
+            if (borrowItems.length > 0) {
+                // Sembunyikan pesan kosong
+                document.getElementById('emptyMessage').style.display = 'none';
+                
+                // Tambahkan setiap item ke tabel
+                borrowItems.forEach(item => {
+                    // Update status berdasarkan waktu saat ini
+                    item.status = getStatus(item.waktuPengembalian);
+                    addItemToTable(item);
+                });
+            }
+        }
+
+        // Fungsi untuk menghapus data dari localStorage
+        function removeFromLocalStorage(id) {
+            let borrowItems = JSON.parse(localStorage.getItem('borrowItems')) || [];
+            borrowItems = borrowItems.filter(item => item.id !== id);
+            localStorage.setItem('borrowItems', JSON.stringify(borrowItems));
+        }
+    </script>
+</body>
+</html>
